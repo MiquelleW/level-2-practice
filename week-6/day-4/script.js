@@ -31,7 +31,7 @@ const characterList = document.getElementById("character-list");
 //        ERROR:    wrap it all in try/catch. In the catch: console.log(error); and a friendly message.
 // Check: 2 summary cards (20, 15) and 20 character cards with pictures.
 
-const url = "https://rickandmortyapi.com/api/character";
+const url = "https://rickandmortyapi.com/api/character?status=dead";
 
 async function loadCharacters() {
   try {
@@ -91,6 +91,22 @@ function showSummaries(characters) {
   });
   console.log("Names:", names);
 
+  const alive = characters.filter(function (character) {
+    return character.status === "Alive";
+  });
+
+  const aliveNames = alive.map(function (character) {
+    return character.name;
+  });
+
+  console.log("Alive names:", aliveNames);
+
+  const aliens = characters.filter(function (character) {
+    return character.species === "Alien";
+  });
+
+  addSummary("Aliens", aliens.length);
+
   // YOUR TURN: how many episodes is each character in? (Step 4 adds these up.)
   // Copy the example below it, then change:
   //   names → episodeCounts,  character.name → character.episode.length,  "Names:" → "Episodes:"
@@ -116,6 +132,15 @@ function showSummaries(characters) {
     "Average episodes",
     Math.round(totalEpisodes / episodeCounts.length),
   );
+
+  const star = characters.reduce(function (best, character) {
+    if (character.episode.length > best.episode.length) {
+      return character;
+    }
+    return best;
+  });
+
+  addSummary("Most episodes", star.name);
 }
 
 // ---------- Extra (if you finish early) ----------
@@ -243,6 +268,15 @@ function showCards(characters) {
     if (character.status === "Dead") {
       card.classList.add("dead");
     }
+
+    const toggle = document.createElement("button");
+    toggle.textContent = "Toggle status";
+    toggle.className = "btn btn-danger btn-sm mt-2";
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      card.classList.toggle("dead");
+    });
+    front.appendChild(toggle);
 
     column.appendChild(card);
     characterList.appendChild(column);
