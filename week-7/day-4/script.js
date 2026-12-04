@@ -42,6 +42,10 @@ function makeCard(item) {
   const card = document.createElement("div");
   card.className = "bg-white rounded-xl shadow p-4";
 
+  if (myList.includes(name)) {
+    card.classList.add("ring-2", "ring-amber-400");
+  }
+
   if (item.person.image) {
     const image = document.createElement("img");
     image.src = item.person.image.medium;
@@ -60,6 +64,7 @@ function makeCard(item) {
   addButton.textContent = "★ Add";
   addButton.addEventListener("click", function () {
     addToList(name);
+    card.classList.add("ring-2", "ring-amber-400");
   });
 
   card.appendChild(title);
@@ -83,7 +88,8 @@ function showList() {
   myListBox.textContent = "";
   myList.forEach(function (name) {
     const row = document.createElement("li");
-    row.textContent = name;
+    row.className = "list-group-item";
+    row.textContent = `★ ${name}`;
     myListBox.appendChild(row);
   });
 }
