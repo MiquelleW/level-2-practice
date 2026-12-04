@@ -46,6 +46,7 @@ function makeCard(item) {
     const image = document.createElement("img");
     image.src = item.person.image.medium;
     image.alt = name;
+    image.className = "h-64 mx-auto rounded-lg mb-3";
     card.appendChild(image);
   }
 
